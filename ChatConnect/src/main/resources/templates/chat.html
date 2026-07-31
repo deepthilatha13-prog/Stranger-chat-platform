@@ -1,0 +1,20 @@
+<div class="sidebar">
+
+    <h3>💬 Chats</h3>
+
+    <ul id="userList">
+
+        <li onclick="selectGroupChat()">
+            🌍 Group Chat
+        </li>
+
+        <li th:each="user : ${users}"
+            th:if="${user.username != username}"
+            th:text="${'👤 ' + user.username}"
+            th:attr="data-username=${user.username}"
+            onclick="selectUser(this.dataset.username)">
+        </li>
+
+    </ul>
+
+</div>
